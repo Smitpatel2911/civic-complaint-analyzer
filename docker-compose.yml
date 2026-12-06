@@ -1,0 +1,22 @@
+services:
+  app:
+    build:
+      context: .
+      args:
+        WITH_EMBEDDINGS: "0"
+    ports: ["8501:8501"]
+    environment:
+      DATA_DIR: /data
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-change-me}
+      SMTP_HOST: ${SMTP_HOST:-}
+      SMTP_PORT: ${SMTP_PORT:-587}
+      SMTP_USER: ${SMTP_USER:-}
+      SMTP_PASS: ${SMTP_PASS:-}
+      SMTP_FROM: ${SMTP_FROM:-}
+      TWILIO_SID: ${TWILIO_SID:-}
+      TWILIO_TOKEN: ${TWILIO_TOKEN:-}
+      TWILIO_FROM: ${TWILIO_FROM:-}
+    volumes: ["civic_data:/data"]   # database, photos and trained model persist here
+    restart: unless-stopped
+volumes:
+  civic_data:
